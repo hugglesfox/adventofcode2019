@@ -1,14 +1,9 @@
-use std::convert::TryInto;
 use std::fs;
 
 /// Part 1
 fn calc_fuel(module: u32) -> Option<u32> {
     let module: f32 = ((module / 3) as f32).floor();
-    let module: i32 = (module as i32) - 2;
-    match module.try_into() {
-        Ok(v) => Some(v),
-        Err(_) => None
-    }
+    (module as u32).checked_sub(2)
 }
 
 /// Part 2
@@ -27,15 +22,17 @@ fn calc_total_fuel(mut module: u32) -> u32 {
 }
 
 fn main() {
-    let input = fs::read_to_string("input.txt").unwrap();
-    let modules: Vec<u32> = input.lines().map(|s| s.parse().unwrap()).collect();
-    let mut total = 0;
+    let input = fs::read_to_string("one/input.txt").unwrap();
+    let mut part_one = 0;
+    let mut part_two = 0;
 
-    for module in modules {
-        total += calc_total_fuel(module);
+    for module in input.lines().map(|s| s.parse().unwrap()) {
+        part_one += calc_fuel(module).unwrap();
+        part_two += calc_total_fuel(module);
     }
 
-    println!("Total: {}", total)
+    println!("Part 1 total: {}", part_one);
+    println!("Part 2 total: {}", part_two);
 }
 
 #[cfg(test)]
